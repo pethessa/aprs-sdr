@@ -2,7 +2,18 @@
 
 ## Implementation Files
 
-### 1. **aprs_receiver_prod.py** ⭐ RECOMMENDED
+### 1. **aprs_receiver_cli.py** ⭐ RECOMMENDED
+- **Purpose:** CLI tools-based APRS receiver using rtl_fm + direwolf
+- **Features:**
+  - Industry-standard command-line tools
+  - No Python binding conflicts or version issues
+  - Simple, transparent signal chain
+  - Easy troubleshooting
+- **Best for:** Most reliable and easiest setup
+- **Usage:** `python aprs_receiver_cli.py`
+- **Setup:** See `QUICKSTART_CLI_TOOLS.md`
+
+### 2. **aprs_receiver_prod.py**
 - **Purpose:** Production-ready APRS receiver with robust signal processing
 - **Features:** 
   - Matched filter FSK demodulation
@@ -36,20 +47,32 @@
 
 ## Configuration & Setup
 
-### 4. **requirements.txt**
-- Python package dependencies
-- Install with: `pip install -r requirements.txt`
-
-### 5. **config.ini**
-- Configuration parameters for the receiver
-- Customizable SDR settings
-- Output filtering options
-- Packet logging configuration
+### 5. **test_tools.py**
+- Tests rtl_fm, direwolf, and SDR connectivity
+- Run after installation: `python test_tools.py`
+- Verifies everything is working before running receiver
 
 ### 6. **setup_check.py**
 - System compatibility checker
 - Validates Python version and packages
 - Tests SDR connection
+
+### 7. **install_tools.ps1** / **install_tools.bat**
+- Automated installation scripts for Scoop, rtl-sdr, and direwolf
+- Downloads direwolf from GitHub releases (not available in Scoop)
+- Run as Administrator: `.\install_tools.ps1` or `install_tools.bat`
+- Alternative to manual installation steps
+
+### 8. **MANUAL_INSTALL.md**
+- Step-by-step manual installation guide
+- Fallback when automated scripts fail
+- Alternative tools and methods
+
+### 9. **config.ini**
+- Configuration parameters for the receiver
+- Customizable SDR settings
+- Output filtering options
+- Packet logging configuration
 - Provides setup guidance
 - Usage: `python setup_check.py`
 
@@ -95,14 +118,20 @@
 
 ```
 f:\source\aprs-sdr\
-├── aprs_receiver_prod.py      ⭐ Start here
-├── aprs_receiver.py            (alternative)
-├── aprs_receiver_simple.py     (alternative)
+├── aprs_receiver_cli.py        ⭐ Start here (recommended)
+├── aprs_receiver_prod.py       (alternative Python)
+├── aprs_receiver.py            (alternative Python)
+├── aprs_receiver_simple.py     (alternative Python)
 ├── setup_check.py              (setup verification)
+├── test_tools.py               (CLI tools verification)
+├── install_tools.ps1           (automated installation - PowerShell)
+├── install_tools.bat           (automated installation - Batch)
+├── MANUAL_INSTALL.md           (manual installation guide)
 ├── requirements.txt            (dependencies)
 ├── config.ini                  (configuration)
 ├── README.md                   (full documentation)
 ├── QUICKSTART_WINDOWS.md       (Windows setup)
+├── QUICKSTART_CLI_TOOLS.md     (CLI tools setup - recommended)
 └── PROJECT_FILES.md            (this file)
 ```
 
