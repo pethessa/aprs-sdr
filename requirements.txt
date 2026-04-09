@@ -1,0 +1,4 @@
+pyrtlsdr==0.2.92
+numpy==1.24.3
+scipy==1.11.2
+aprslib==0.7.2
